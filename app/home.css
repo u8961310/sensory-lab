@@ -1,0 +1,60 @@
+/* 首頁：A 版「手札貼紙風」（docs/design-system.md），共用 token 在 tokens.css */
+.sprites { position: absolute; width: 0; height: 0; overflow: hidden; }
+h1, h3 { margin: 0; font-weight: 400; }
+.home { max-width: 1024px; margin: 0 auto; padding: 28px 32px 36px; line-height: 1.25; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 320px; }
+.hero h1 { font-size: 72px; line-height: 1.1; white-space: nowrap; }
+.start { margin-top: 28px; min-height: max(116px, var(--touch)); padding: 8px 56px; font-size: 56px;
+  border-radius: 58px; box-shadow: 8px 8px 0 var(--ink); gap: 20px; }
+.start svg { width: 56px; height: 56px; }
+.flask { width: 230px; height: auto; flex: none; overflow: visible; }
+
+.cards { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.card {
+  display: block; width: 100%; text-align: left; position: relative; font-size: 28px;
+  min-height: var(--touch); background: #fff; border-radius: 28px; padding: 16px 18px 20px;
+  border: var(--stroke) solid var(--ink); box-shadow: 7px 7px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s; touch-action: manipulation;
+}
+button.card:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+.cards li:nth-child(2) .card { border-radius: 28px 28px 28px 6px; }
+.card .ico { display: block; width: 100%; height: 112px; border-radius: 16px; border: var(--stroke) solid var(--ink); background: var(--lilac); }
+.card h3 { font-size: 32px; margin-top: 14px; }
+.tag { display: inline-block; margin-top: 8px; padding: 2px 16px; border: 3px solid var(--ink); border-radius: 12px; font-size: 28px; background: var(--sun); }
+.tag.s-math { background: var(--sun); }
+.tag.s-zh { background: var(--frog); }
+.card.locked { background: #D6DAF3; box-shadow: 7px 7px 0 rgba(26, 31, 75, .45); border-style: dashed; cursor: not-allowed; }
+.card.locked .tag { background: #fff; }
+.stamp {
+  position: absolute; right: 10px; top: 70px; transform: rotate(-7deg);
+  background: var(--coral); border: var(--stroke) solid var(--ink); border-radius: 12px;
+  padding: 2px 14px; font-size: 28px; box-shadow: 4px 4px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 3.2s ease-in infinite; }
+  .rise.r2 { animation-delay: 1.1s; }
+  .rise.r3 { animation-delay: 2s; }
+}
+@keyframes rise { 0% { transform: translateY(0); opacity: 0 } 20% { opacity: 1 } 100% { transform: translateY(-70px); opacity: 0 } }
+
+@media (max-width: 720px) {
+  .home { padding: 20px 20px 32px; }
+  .hero { flex-direction: column; align-items: flex-start; min-height: 0; }
+  .hero > div { width: 100%; }
+  .hero h1 { font-size: 40px; }
+  .flask { display: none; }
+  .start { width: 100%; min-height: 104px; margin-top: 16px; font-size: 48px; }
+  .cards { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+  .card { display: grid; grid-template-columns: 84px 1fr; column-gap: 12px; align-items: center; padding: 12px; }
+  .card .ico { grid-row: 1 / 4; height: 84px; }
+  .card h3 { margin-top: 0; font-size: 28px; white-space: nowrap; }
+  .tag { margin-top: 6px; justify-self: start; }
+  .stamp { position: static; grid-column: 2; justify-self: start; transform: none; margin-top: 6px; }
+}
+
+/* 大屏：卡片與開始鍵跟著放大 */
+[data-layout="board"] .home { max-width: 1500px; }
+[data-layout="board"] .hero h1 { font-size: 96px; }
+[data-layout="board"] .card h3 { font-size: 44px; }
+[data-layout="board"] .card .ico { height: 160px; }

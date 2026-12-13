@@ -4,7 +4,7 @@
 // - 新版 sw.js 一裝好就接手（skipWaiting＋clients.claim），不用手動清快取
 // 只處理同網域的 GET；第三方請求一律不碰。
 const CACHE = 'sensory-lab';
-const PRECACHE = ['./', './index.html', './app/style.css', './app/shell.js', './app/speech.js',
+const PRECACHE = ['./', './index.html', './app/home.css', './app/shell.js', './app/speech.js',
   './app/input.js', './app/feedback.js', './app/scaffold.js', './fonts/bpmf-huninn.woff2',
   './manifest.webmanifest', './icons/icon.svg', './app/tokens.css',
   './levels/frog-number-line/', './levels/frog-number-line/index.html', './levels/frog-number-line/frog.js',

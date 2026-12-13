@@ -10,6 +10,7 @@
   #pad { position: fixed; inset: 0; }
   #hud { position: fixed; left: 12px; top: 8px; pointer-events: none; white-space: pre; font-variant-numeric: tabular-nums; }
   canvas { display: block; }
+  #ring { position: fixed; left: 0; top: 0; width: 44px; height: 44px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -17,6 +18,7 @@
      測項：多指同時、iPad 系統手勢（四指、從邊緣滑）會不會觸發 cancel、手掌誤觸、長按會不會跳選單。 -->
 <div id="pad"><canvas id="c"></canvas></div>
 <div id="hud"></div>
+<div id="ring" hidden></div>
 <script type="module">
   import { trackPointers } from '../app/input.js';
   const pad = document.getElementById('pad'), cv = document.getElementById('c'), hud = document.getElementById('hud');
@@ -30,11 +32,20 @@
   const COLORS = ['#ffd54a', '#ff8a65', '#64b5f6', '#81c784', '#ba68c8', '#f06292', '#4dd0e1', '#aed581', '#ffb74d', '#9575cd'];
   const color = new Map(); let n = 0;
   const stat = { down: 0, up: 0, cancel: 0, max: 0 };
+  // 診斷列：版本、螢幕密度、視窗與畫布大小、頁面縮放、最後一點座標。
+  // 白圈是 DOM 元素（不經畫布），手機上若白圈在指下、彩線不在 → 畫布問題；兩個都偏 → 座標問題
+  const VER = 'v3';
+  const ring = document.getElementById('ring');
+  let last = '—';
   const show = (live) => { stat.max = Math.max(stat.max, live.size);
-    hud.textContent = `目前手指 ${live.size}　最多 ${stat.max}\ndown ${stat.down}　up ${stat.up}　cancel ${stat.cancel}`; };
+    const r = cv.getBoundingClientRect(), vv = window.visualViewport;
+    hud.textContent = `目前手指 ${live.size}　最多 ${stat.max}\ndown ${stat.down}　up ${stat.up}　cancel ${stat.cancel}\n`
+      + `${VER}　dpr ${devicePixelRatio.toFixed(2)}　視窗 ${innerWidth}×${innerHeight}　畫布 ${Math.round(r.width)}×${Math.round(r.height)}\n`
+      + `縮放 ${vv ? vv.scale.toFixed(2) : '?'}　最後一點 ${last}`; };
   window.__stat = stat;
   trackPointers(pad, {
-    onDown(p, live) { color.set(p.id, COLORS[n++ % COLORS.length]); stat.down++; show(live);
+    onDown(p, live) { color.set(p.id, COLORS[n++ % COLORS.length]); stat.down++;
+      last = `${Math.round(p.x)},${Math.round(p.y)}`; ring.style.transform = `translate(${p.x - 22}px,${p.y - 22}px)`; ring.hidden = false; show(live);
       g.fillStyle = color.get(p.id); g.beginPath(); g.arc(p.x, p.y, 14, 0, 7); g.fill(); },
     onMove(p, live) { const a = p.path[p.path.length - 2]; if (!a) return;
       g.strokeStyle = color.get(p.id); g.lineWidth = 8; g.lineCap = 'round';

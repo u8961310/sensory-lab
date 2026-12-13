@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五感小實驗室</title>
+<meta name="description" content="給國小一到三年級的多感官教學小遊戲：用手指、身體和聲音學數學、國語與生活。">
+<meta name="theme-color" content="#2f7d4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<main>
+  <h1>五感小實驗室</h1>
+  <div style="text-align:center"><button id="start" type="button">開始</button></div>
+  <section id="menu" hidden>
+    <div id="levels"></div>
+    <p id="voice-note" hidden>這台裝置沒有中文語音，請老師幫忙念題目。</p>
+  </section>
+</main>
+<script type="module">
+  import { initShell } from './app/shell.js';
+  initShell();
+</script>
+</body>
+</html>

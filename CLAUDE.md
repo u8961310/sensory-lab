@@ -8,6 +8,9 @@
 - 共用服務在 `app/`：`input.js`（pointerId 狀態機，關卡只訂閱事件、不直接碰 PointerEvent）、`speech.js`（開始鍵 `unlock()` 解鎖音訊；沒有 zh-TW 語音時 `say()` 回傳 false → 關卡改提示老師朗讀）、`feedback.js`（畫面＋音效為主，震動只當加分：iOS 沒有 vibrate）、`scaffold.js`（示範→引導→獨立）
 - 關卡放 `levels/<id>/`（M5 才開始），在 `app/shell.js` 的 `LEVELS` 登記
 
+## 視覺設計
+- 照 `docs/design-system.md`（使用者 2026-12-13 選定 A 版：手札貼紙風、墨藍硬陰影）；要偏離先問
+
 ## 字型管線（注音粉圓 Bpmf Huninn）
 - 文字改了就跑：`python tools/build-font.py <BpmfHuninn-Regular.ttf>`（家用機原檔在 `D:\code\playground\art-island-design\fonts-src\`）→ `fonts/bpmf-huninn.woff2`
 - 缺漢字會建置失敗（不默默退回沒注音的字型）；保留 IVS，破音字在字後面接 `\u{E01E1}`（第 2 讀音）等，讀音順序查 bpmfvs `phonetic/phonic_table_Z.txt`

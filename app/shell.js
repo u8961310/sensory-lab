@@ -19,9 +19,9 @@ export function applyLayout(root = document.documentElement) {
   root.dataset.mode = mode;
 }
 
-// 關卡清單：MVP 兩款還沒做（M5），先列出來，點了只顯示「準備中」
+// 關卡清單：還沒做好的 ready: false，點了只顯示「準備中」
 export const LEVELS = [
-  { id: 'frog-number-line', title: '數線青蛙跳', subject: '數學', ready: false },
+  { id: 'frog-number-line', title: '數線青蛙跳', subject: '數學', ready: true },
   { id: 'trace-light', title: '跟著寫寫光', subject: '國語', ready: false },
 ];
 

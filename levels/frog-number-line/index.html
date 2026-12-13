@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數線青蛙跳｜五感小實驗室</title>
+<meta name="theme-color" content="#E9EDFF">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../app/tokens.css">
+<link rel="stylesheet" href="frog.css">
+</head>
+<body data-stage="demo">
+<svg class="sprites" aria-hidden="true"><defs>
+  <symbol id="frog" viewBox="0 0 200 150">
+    <ellipse cx="38" cy="116" rx="34" ry="24" fill="#2FA45A" stroke="#1A1F4B" stroke-width="6"/>
+    <ellipse cx="162" cy="116" rx="34" ry="24" fill="#2FA45A" stroke="#1A1F4B" stroke-width="6"/>
+    <ellipse cx="100" cy="92" rx="72" ry="52" fill="#5BD68A" stroke="#1A1F4B" stroke-width="6"/>
+    <ellipse cx="100" cy="110" rx="44" ry="28" fill="#C8F5D6"/>
+    <circle cx="62" cy="42" r="26" fill="#5BD68A" stroke="#1A1F4B" stroke-width="6"/>
+    <circle cx="138" cy="42" r="26" fill="#5BD68A" stroke="#1A1F4B" stroke-width="6"/>
+    <circle cx="62" cy="42" r="15" fill="#fff" stroke="#1A1F4B" stroke-width="4"/>
+    <circle cx="138" cy="42" r="15" fill="#fff" stroke="#1A1F4B" stroke-width="4"/>
+    <circle cx="66" cy="44" r="7" fill="#1A1F4B"/><circle cx="142" cy="44" r="7" fill="#1A1F4B"/>
+    <path d="M68 94 Q100 120 132 94" fill="none" stroke="#1A1F4B" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="50" cy="90" r="9" fill="#FF6F59" opacity=".8"/><circle cx="150" cy="90" r="9" fill="#FF6F59" opacity=".8"/>
+  </symbol>
+  <symbol id="spk" viewBox="0 0 36 36">
+    <path d="M4 13h7l9-7v24l-9-7H4z"/>
+    <path d="M24 12q5 6 0 12M28 8q9 10 0 20" fill="none" stroke="#1A1F4B" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<!-- 開始：要先點一下才能出聲（iOS／Android 的音訊解鎖），也讓老師準備好 -->
+<section id="gate" class="gate">
+  <svg class="gate-frog" viewBox="0 0 200 150" aria-hidden="true"><use href="#frog"/></svg>
+  <h1>數線青蛙跳</h1>
+  <button id="go" class="btn coral big" type="button">開始</button>
+  <a class="back" href="../../">回首頁</a>
+</section>
+
+<main id="play" hidden>
+  <header class="top">
+    <span class="prog"><span id="dots" class="dots" aria-hidden="true"></span><span id="qnum"></span></span>
+    <span class="calm">不計時，慢慢來</span>
+    <label id="inch-box" class="inch" hidden>大屏尺寸
+      <select id="inch"><option value="65">65 吋</option><option value="75">75 吋</option><option value="86">86 吋</option></select>
+    </label>
+  </header>
+  <div class="qrow">
+    <h1 id="q" class="q"></h1>
+    <button id="listen" class="btn sun" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#spk"/></svg>聽一次</button>
+  </div>
+  <p id="voice-note" class="note" hidden>這台裝置沒有中文語音，請老師幫忙念題目。</p>
+
+  <section id="scene" class="scene sticker">
+    <p id="bubble" class="bubble"></p>
+    <div id="line" class="line"></div>
+    <svg id="frog-el" class="frog" viewBox="0 0 200 150" aria-hidden="true"><use href="#frog"/></svg>
+  </section>
+
+  <section id="class" class="class" hidden>
+    <p class="class-q">全班舉卡：青蛙會停在哪裡？</p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <p id="msg" class="msg" aria-live="polite"></p>
+
+  <section id="band" class="band">
+    <p class="band-label">上台的小朋友點這裡</p>
+    <div id="pad" class="line pad"></div>
+    <div class="actions">
+      <button id="stop" class="btn coral" type="button">停在這裡</button>
+      <button id="try" class="btn sun" type="button" hidden>換你來跳</button>
+      <button id="next" class="btn" type="button" hidden>下一題</button>
+    </div>
+  </section>
+  <p class="hint">一格一格點，青蛙就會跳</p>
+</main>
+
+<section id="done" class="gate" hidden>
+  <svg class="gate-frog" viewBox="0 0 200 150" aria-hidden="true"><use href="#frog"/></svg>
+  <h1>五題都完成了</h1>
+  <div class="row">
+    <button id="again" class="btn coral big" type="button">再玩一次</button>
+    <a class="btn big" href="../../">回首頁</a>
+  </div>
+</section>
+
+<script type="module" src="frog.js"></script>
+</body>
+</html>

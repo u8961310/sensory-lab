@@ -6,7 +6,9 @@
 const CACHE = 'sensory-lab';
 const PRECACHE = ['./', './index.html', './app/style.css', './app/shell.js', './app/speech.js',
   './app/input.js', './app/feedback.js', './app/scaffold.js', './fonts/bpmf-huninn.woff2',
-  './manifest.webmanifest', './icons/icon.svg'];
+  './manifest.webmanifest', './icons/icon.svg', './app/tokens.css',
+  './levels/frog-number-line/', './levels/frog-number-line/index.html', './levels/frog-number-line/frog.js',
+  './levels/frog-number-line/frog.css', './levels/frog-number-line/questions.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).catch(() => {}).then(() => self.skipWaiting()));

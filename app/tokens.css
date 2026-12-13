@@ -1,0 +1,54 @@
+/* 設計 token：A 版「手札貼紙風」（docs/design-system.md）。關卡與外殼共用，改色只改這裡 */
+@font-face { font-family: 'Bpmf Huninn'; src: url('../fonts/bpmf-huninn.woff2') format('woff2'); font-display: swap; }
+:root {
+  --ink: #1A1F4B;
+  --paper: #E9EDFF;
+  --grid: rgba(26, 31, 75, .08);
+  --frog: #5BD68A;
+  --frog-deep: #2FA45A;
+  --belly: #C8F5D6;
+  --sun: #FFC93C;
+  --coral: #FF6F59;
+  --lilac: #CFC6FF;
+  --violet: #6A4DF0;
+  --pond: #CDEBFF;
+  --card-a: #C62828; --card-b: #1E4FD0; --card-c: #FFD21F; --card-d: #1B7F3B;
+  --stroke: 3px;
+  --touch: 68px;   /* 版面參數由 app/shell.js applyLayout() 覆寫（平板 68、大屏 96，Phase 0 量完再定） */
+  --font: 32px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: 'Bpmf Huninn', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  color: var(--ink); overscroll-behavior: none;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+button { font: inherit; color: var(--ink); cursor: pointer; }
+:focus-visible { outline: 5px solid var(--violet); outline-offset: 4px; }
+
+/* 貼紙按鈕：墨線外框＋硬陰影，按下去壓平 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap;
+  min-height: var(--touch); min-width: var(--touch); padding: 8px 24px;
+  border: var(--stroke) solid var(--ink); border-radius: 20px; background: #fff;
+  box-shadow: 5px 5px 0 var(--ink); font-size: 28px;
+  transition: transform .08s, box-shadow .08s; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.btn svg { width: 36px; height: 36px; flex: none; fill: var(--ink); }
+.btn.coral { background: var(--coral); }
+.btn.sun { background: var(--sun); }
+.btn[hidden] { display: none; }
+.sticker { border: var(--stroke) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; border-radius: 28px; }
+
+.fb-good { animation: fb-good .4s ease; }
+.fb-try { animation: fb-try .35s ease; }
+@keyframes fb-good { 50% { transform: scale(1.1); } }
+@keyframes fb-try { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .fb-good, .fb-try { animation: none; }
+  .btn { transition: none; }
+}
